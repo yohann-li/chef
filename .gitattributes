@@ -1,0 +1,15 @@
+# 换行符统一 LF，不管谁用什么编辑器。
+#
+# 没有这条时出过一次事：CLAUDE.md 和 README.md 被整体改写成 CRLF，
+# git diff 显示 363 行全变，实际内容改动只有 61 行——95% 是看不见的换行符，
+# 那样的 diff 没法 review，也没法合并（每一行都冲突）。
+*.md       text eol=lf
+*.py       text eol=lf
+*.json     text eol=lf
+*.ts       text eol=lf
+*.tsx      text eol=lf
+*.js       text eol=lf
+*.mjs      text eol=lf
+*.css      text eol=lf
+*.html     text eol=lf
+.gitignore text eol=lf

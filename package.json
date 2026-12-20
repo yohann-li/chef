@@ -1,0 +1,22 @@
+{
+  "name": "chef",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/chef-core",
+    "web"
+  ],
+  "scripts": {
+    "build:core": "npm --workspace chef-core run build",
+    "test:core": "npm --workspace chef-core test",
+    "typecheck": "npm --workspace chef-core run typecheck && npm --workspace chef-workbench run typecheck",
+    "test": "npm --workspace chef-core test && npm --workspace chef-workbench test",
+    "build": "npm run build:core && npm --workspace chef-workbench run build",
+    "test:browser": "npm --workspace chef-workbench run test:browser",
+    "start": "npm run build:core && npm --workspace chef-workbench start --",
+    "start:built": "npm --workspace chef-workbench run start:built --"
+  }
+}
